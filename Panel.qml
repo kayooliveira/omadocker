@@ -14,6 +14,14 @@ Panel {
   ipcTarget: "kayooliveira.omadocker"
   manageIpc: false
 
+  // Omarchy 4.5 / 4.6+ injects fixedEdge / underFullscreen when declared; the
+  // bar host also exposes vertical + barSize for left/right bars (and for
+  // transparent bars via barForeground on WidgetButton).
+  property string fixedEdge: "center"
+  property bool underFullscreen: false
+  readonly property bool vertical: bar ? bar.vertical : false
+  readonly property int barSize: bar ? bar.barSize : Style.bar.sizeHorizontal
+
   readonly property int refreshIntervalSec: Math.max(5, Number(setting("refreshIntervalSec", 15)))
   readonly property bool showStopped: setting("showStopped", true) === true
   readonly property bool showStats: setting("showStats", true) === true
@@ -547,8 +555,10 @@ Panel {
 
   // ------------------------------------------------------------------- bar
 
-  implicitWidth: button.visible ? button.implicitWidth : 0
-  implicitHeight: button.implicitHeight
+  // Cross-axis follows the bar thickness; along-axis follows the icon button
+  // (BarIconButton already flips fixedWidth/fixedHeight when bar.vertical).
+  implicitWidth: button.visible ? (root.vertical ? root.barSize : button.implicitWidth) : 0
+  implicitHeight: button.visible ? (root.vertical ? button.implicitHeight : root.barSize) : 0
 
   BarIconButton {
     id: button
