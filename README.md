@@ -94,6 +94,12 @@ Then add it to your bar layout, either via `~/.config/omarchy/shell.json` or the
 omarchy bar move kayooliveira.omadocker --section right
 ```
 
+## Removal
+
+```bash
+omarchy plugin remove kayooliveira.omadocker
+```
+
 ## Requirements
 
 - [Docker](https://docs.docker.com/engine/install/), reachable without `sudo`. Omarchy keeps
