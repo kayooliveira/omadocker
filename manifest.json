@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "kayooliveira.omadocker",
   "name": "OmaDocker",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "Kayo Oliveira",
   "license": "MIT",
   "description": "Docker in the Omarchy bar: containers, images, volumes and networks on four tabs. Live CPU and memory, start/stop/restart, logs and a shell without a terminal, and one keystroke to reclaim whatever nothing is using.",

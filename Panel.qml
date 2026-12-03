@@ -403,11 +403,17 @@ Panel {
 
   // -------------------------------------------------------------- processes
 
+  // Name the fields Model.js reads and leave Size empty. `{{json .}}` asks the
+  // daemon for every container's writable-layer size (`size=1`), which walks
+  // the overlay on every bar refresh — see issue #2. Same idea as volume sizes
+  // below: expensive walks stay off the timer.
+  readonly property string listFormat: "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"HealthStatus\":{{json .HealthStatus}},\"Ports\":{{json .Ports}},\"Labels\":{{json .Labels}},\"Size\":\"\"}"
+
   Process {
     id: listProcess
     command: root.showStopped
-      ? ["sh", "-c", "docker ps --all --format '{{json .}}' | head -c 1M"]
-      : ["sh", "-c", "docker ps --format '{{json .}}' | head -c 1M"]
+      ? ["sh", "-c", "docker ps --all --format \"$1\" | head -c 1M", "sh", root.listFormat]
+      : ["sh", "-c", "docker ps --format \"$1\" | head -c 1M", "sh", root.listFormat]
     stdout: StdioCollector { id: listOut; waitForEnd: true }
     stderr: StdioCollector { id: listErr; waitForEnd: true }
 
