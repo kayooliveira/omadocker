@@ -102,9 +102,16 @@ omarchy plugin remove kayooliveira.omadocker
 
 ## Requirements
 
-- [Docker](https://docs.docker.com/engine/install/), reachable without `sudo`. Omarchy keeps
-  accounts out of the root-equivalent `docker` group on purpose; run
-  `omarchy setup security sudoless-docker` and reboot to get access the safe way.
+OmaDocker's UI talks to the Docker daemon over the local socket. Installing the
+plugin does **not** grant that access — configure Docker separately before the
+panel can list or manage anything (manual setup).
+
+- [Docker](https://docs.docker.com/engine/install/) installed and running.
+- Socket access without typing `sudo` on every call. On Linux, adding your user
+  to the `docker` group grants that access **and is root-equivalent**: anyone
+  who can talk to the daemon can effectively root the machine. Omarchy keeps
+  accounts out of that group on purpose; prefer
+  `omarchy setup security sudoless-docker` and a reboot for the safer path.
 - `wl-copy`, for the copy actions.
 - A terminal, for logs and shells — OmaDocker uses whatever `omarchy-launch-tui` picks.
 

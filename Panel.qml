@@ -762,7 +762,7 @@ Panel {
               width: parent.width
               horizontalAlignment: Text.AlignHCenter
               text: {
-                if (root.permissionDenied) return "Omarchy keeps accounts out of the root-equivalent docker group.\nRun  omarchy setup security sudoless-docker  and reboot."
+                if (root.permissionDenied) return "No Docker socket access. The docker group grants root-equivalent access;\nprefer  omarchy setup security sudoless-docker  and reboot."
                 if (!root.daemonReachable && root.everLoaded) return "Start it with  sudo systemctl start docker"
                 return ""
               }
